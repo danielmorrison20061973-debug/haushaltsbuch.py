@@ -1,0 +1,46 @@
+import csv
+from datetime import datetime
+
+DATEI = "ausgaben.csv"
+
+def ausgabe_hinzufuegen():
+    betrag = float(input("Betrag (€): "))
+    kategorie = input("Kategorie (z.B. Essen, Transport): ")
+    datum = datetime.now().strftime("%Y-%m-%d %H:%M")
+    with open(DATEI, "a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([datum, betrag, kategorie])
+    print("✅ Ausgabe gespeichert!\n")
+
+def alle_ausgaben_anzeigen():
+    try:
+        with open(DATEI, "r", encoding="utf-8") as f:
+            reader = csv.reader(f)
+            gesamt = 0
+            print("\n📒 Alle Ausgaben:")
+            for zeile in reader:
+                print(f"{zeile[0]} | {zeile[2]}: {zeile[1]} €")
+                gesamt += float(zeile[1])
+            print(f"\n💰 Gesamt: {gesamt:.2f} €\n")
+    except FileNotFoundError:
+        print("⚠️ Noch keine Ausgaben vorhanden.\n")
+
+def menue():
+    while True:
+        print("=== Haushaltsbuch ===")
+        print("1. Ausgabe hinzufügen")
+        print("2. Alle Ausgaben anzeigen")
+        print("3. Beenden")
+        wahl = input("> ")
+        if wahl == "1":
+            ausgabe_hinzufuegen()
+        elif wahl == "2":
+            alle_ausgaben_anzeigen()
+        elif wahl == "3":
+            print("👋 Bis bald!")
+            break
+        else:
+            print("❌ Ungültige Eingabe.\n")
+
+if __name__ == "__main__":
+    menue()
